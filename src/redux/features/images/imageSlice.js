@@ -7,8 +7,25 @@ export const imageSlice = createSlice({
   name: "images",
   initialState,
   reducers: {
-    deleteImage: (state, { payload }) => {},
+    addLike: (state, { payload }) => {
+      state.images = state.images.map((item) => {
+        if (item.id === payload) {
+          return { ...item, liked: !item.liked };
+        } else {
+          return item;
+        }
+      });
+    },
+    addDown: (state, { payload }) => {
+      state.images = state.images.map((item) => {
+        if (item.id === payload) {
+          return { ...item, downloaded: item.downloaded };
+        } else {
+          return item;
+        }
+      });
+    },
   },
 });
-export const { deleteImage } = imageSlice.actions;
+export const { addLike, addDown } = imageSlice.actions;
 export default imageSlice.reducer;

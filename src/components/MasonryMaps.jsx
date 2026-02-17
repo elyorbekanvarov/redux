@@ -1,21 +1,21 @@
 import React from "react";
 import Masonry, { ResponsiveMasonry } from "react-responsive-masonry";
-
+import Image from "../components/Image";
 function MasonryMaps({ images, show }) {
-  if (!images || images.length === 0) return <p>No images</p>;
-
   return (
-    <div>
+    <div className="">
       <ResponsiveMasonry columnsCountBreakPoints={{ 350: 1, 750: 2, 900: 3 }}>
-        <Masonry gutter="16px">
-          {images.slice(0, show).map((item) => (
-            <img
-              key={item.id}
-              src={item.img}
-              alt=""
-              className="w-full rounded-lg"
-            />
-          ))}
+        <Masonry
+          gutterBreakpoints={{
+            350: "12px",
+            750: "16px",
+            900: "24px",
+          }}
+        >
+          {images &&
+            images.slice(0, show).map((item) => {
+              return <Image key={item.id} item={item}></Image>;
+            })}
         </Masonry>
       </ResponsiveMasonry>
     </div>

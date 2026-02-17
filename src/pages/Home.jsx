@@ -8,7 +8,7 @@ function Home() {
   let [show, setShow] = useState(10);
   return (
     <section>
-      <div className="p-4 w-full max-w-[1200px] mx-auto">
+      <div className="p-4 w-full max-w-300 mx-auto">
         <MasonryMaps show={show} images={images} />;
         <div className="pt-10">
           <Button onClick={() => setShow(show += 10)}>Show More</Button>
